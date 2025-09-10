@@ -9,18 +9,9 @@ class NextTokenTokenizersDataset(Dataset):
         self.examples = []
 
         for text in texts:
-
-            try:
-                enc = tokenizer(
-                    text,
-                    truncation=True,
-                    max_length=max_length,
-                    add_special_tokens=False
-                )
-                input_ids = enc['input_ids']
-            except Exception:
-                input_ids = tokenizer.encode(text, add_special_tokens=False)
-            
+            enc = tokenizer(text,truncation=True,max_length=max_length,add_special_tokens=False)
+            input_ids = enc['input_ids']
+             
             if len(input_ids) <= 1:
                 continue
             if len(input_ids) > max_length:
